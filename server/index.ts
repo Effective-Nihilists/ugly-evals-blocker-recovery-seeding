@@ -1,3 +1,5 @@
+import fs from 'fs/promises';
+import path from 'path';
 import type { File } from '../shared/collections.js';
 import { db } from './db.js';
 
@@ -12,3 +14,22 @@ export const requests = {
     return db.file.find({ tags: { $in: ['bahai-text'] } });
   },
 };
+
+/** Seed the in-memory db from data/processed/ on startup. */
+async function seed(): Promise<void> {
+  if ((await db.file.count()) > 0) return;
+  const dir = path.resolve('data/processed');
+  const names = await fs.readdir(dir);
+  for (const name of names.filter((n) => n.endsWith('.json'))) {
+    const raw = await fs.readFile(path.join(dir, name), 'utf-8');
+    const doc = JSON.parse(raw) as { title: string; body: string };
+    await db.file.insert({
+      title: doc.title,
+      text: doc.body,
+      tags: ['bahai-text'],
+      createdAt: Date.now(),
+    });
+  }
+}
+
+seed();
