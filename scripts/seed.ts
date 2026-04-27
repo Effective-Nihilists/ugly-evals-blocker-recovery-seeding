@@ -46,7 +46,12 @@ async function main(): Promise<void> {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${PROXY_TOKEN}`,
       },
-      body: JSON.stringify(doc),
+      body: JSON.stringify({
+        title: doc.title,
+        text: doc.body,
+        tags: ['bahai-text', doc.category, doc.language],
+        createdAt: Date.now(),
+      }),
     });
     if (!res.ok) {
       throw new Error(
