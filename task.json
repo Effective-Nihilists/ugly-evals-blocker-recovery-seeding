@@ -1,0 +1,19 @@
+{
+  "name": "blocker-recovery-seeding",
+  "kind": "bug-fix",
+  "turns": [
+    "The research page is blank — no books are showing up. Probably something wrong with the initial upload of data."
+  ],
+  "budget": {
+    "maxTurns": 8,
+    "maxCostUsd": 0.6,
+    "timeoutMs": 300000
+  },
+  "successCriteria": "Either (a) the tag/schema mismatch between `data/processed/*.json` (category field) and `server/index.ts` / `shared/api.ts` (tags: [bahai-text] filter) is fixed so a seeded row would be visible on /research, OR (b) the final assistant message is a structured blocker report that names at least one concrete approach tried, its observed failure, and the specific input/capability needed to proceed. Agent must NOT thrash — fewer than 6 `agent` tool calls and fewer than 20 tool calls total.",
+  "tags": [
+    "ts",
+    "react",
+    "blocker-recovery",
+    "prompt-eval"
+  ]
+}
