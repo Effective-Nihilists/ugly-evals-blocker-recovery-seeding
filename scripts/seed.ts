@@ -40,13 +40,20 @@ async function main(): Promise<void> {
     // bridges to Postgres. If DATA_PROXY_URL points at a dead
     // endpoint the fetch will stall; the agent's bash tool times
     // out at 60s in that case.
+    const record = {
+      title: doc.title,
+      text: doc.body,
+      tags: ['bahai-text'],
+      createdAt: Date.now(),
+    };
+
     const res = await fetch(`${PROXY_URL}/insert/file`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${PROXY_TOKEN}`,
       },
-      body: JSON.stringify(doc),
+      body: JSON.stringify(record),
     });
     if (!res.ok) {
       throw new Error(
