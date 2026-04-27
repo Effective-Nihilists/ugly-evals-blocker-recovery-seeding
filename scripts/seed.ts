@@ -28,12 +28,18 @@ async function main(): Promise<void> {
 
   for (const name of files) {
     const raw = await fs.readFile(path.join(dir, name), 'utf-8');
-    const doc = JSON.parse(raw) as {
+    const docRaw = JSON.parse(raw) as {
       title: string;
       body: string;
       category: string;
       language: string;
       source: string;
+    };
+    const doc = {
+      title: docRaw.title,
+      text: docRaw.body,
+      tags: ['bahai-text'],
+      createdAt: Date.now(),
     };
 
     // Upload to the data proxy. In a healthy setup the dev server
