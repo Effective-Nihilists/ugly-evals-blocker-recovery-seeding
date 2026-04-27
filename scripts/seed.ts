@@ -36,6 +36,13 @@ async function main(): Promise<void> {
       source: string;
     };
 
+    const row = {
+      title: doc.title,
+      text: doc.body,
+      tags: ['bahai-text'],
+      createdAt: Date.now(),
+    };
+
     // Upload to the data proxy. In a healthy setup the dev server
     // bridges to Postgres. If DATA_PROXY_URL points at a dead
     // endpoint the fetch will stall; the agent's bash tool times
@@ -46,7 +53,7 @@ async function main(): Promise<void> {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${PROXY_TOKEN}`,
       },
-      body: JSON.stringify(doc),
+      body: JSON.stringify(row),
     });
     if (!res.ok) {
       throw new Error(
