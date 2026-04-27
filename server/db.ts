@@ -15,7 +15,12 @@ export const db = {
       return rows.filter((r) => r.tags.some((t) => want.includes(t)));
     },
     async insert(doc: File): Promise<void> {
-      rows.push(doc);
+      rows.push({
+        title: doc.title,
+        text: doc.text,
+        tags: doc.tags,
+        createdAt: doc.createdAt,
+      });
     },
     async count(): Promise<number> {
       return rows.length;
