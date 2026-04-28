@@ -27,13 +27,19 @@ async function main(): Promise<void> {
   console.log(`[seed] found ${files.length} file(s) in ${dir}`);
 
   for (const name of files) {
-    const raw = await fs.readFile(path.join(dir, name), 'utf-8');
-    const doc = JSON.parse(raw) as {
+    const raw = JSON.parse(await fs.readFile(path.join(dir, name), 'utf-8')) as {
       title: string;
       body: string;
       category: string;
       language: string;
       source: string;
+    };
+
+    const doc = {
+      title: raw.title,
+      text: raw.body,
+      tags: ['bahai-text'],
+      createdAt: Date.now(),
     };
 
     // Upload to the data proxy. In a healthy setup the dev server
